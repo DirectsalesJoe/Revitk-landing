@@ -1,3 +1,4 @@
+import { PROGRAMME_REFUND, WORKSHOP_REFUND } from "@/lib/workshop";
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { NavBar, Footer } from "@/components/NavBar";
@@ -25,13 +26,13 @@ function Hero() {
       <div className="relative max-w-4xl mx-auto px-6 pt-16 pb-20 md:pt-28 md:pb-24 text-center">
         <div ref={words}>
           <h1 ref={h1} className={`${T.h1} mb-6`}>
-            Transform Your Sales Performance. <span className={T.accent}>Risk Free.</span>
+            Where do good deals <span className={T.accent}>get stuck?</span>
           </h1>
           <p className={`${T.lead} mb-5 max-w-3xl mx-auto`}>
-            We build complete sales systems for founders who still do the selling, and the sales teams they lead, in B2C and high-tech B2B. Bespoke playbooks, sales assets and training engineered for instant results.
+            Sync Selling is a sales coaching programme for founders and sales teams. Joe Milnes works through real calls with your reps so they can practise what to say next time.
           </p>
           <p ref={proof} className="text-base md:text-lg font-semibold text-ss-proof mb-12">
-            <span className="text-white font-extrabold">300+</span> founders coached. <span className="text-white font-extrabold">£185M+</span> in client revenue.
+            <a className={T.linkOnInk} href="/proof">Hear from people Joe has worked with</a>
           </p>
         </div>
 
@@ -102,17 +103,17 @@ const phases = [
   {
     label: "Phase 01",
     title: "Diagnose",
-    body: "We audit your entire sales process: messaging, pipeline, CRM, qualification criteria, demo structure, proposals, follow-up. You get a diagnostic report showing exactly where revenue is leaking and what to fix first.",
+    body: "We look at the enquiries that turned into orders and the ones that went quiet. We go back to the calls and proposals to work out where to start.",
   },
   {
     label: "Phase 02",
     title: "Build",
-    body: "We create every asset your team needs. Discovery scripts, demo frameworks, proposals that close, objection handling toolkits, and champion enablement packs. Built for your business, your market, your buyers.",
+    body: "If your buyers need a colleague’s approval after the demo, we can write the business case with you. Your rep then has an example to use on the next deal.",
   },
   {
     label: "Phase 03",
     title: "Coach",
-    body: "Group coaching calls, deal clinics, call reviews, and direct support until the system runs without us. We stay with you through live deals so the methodology sticks.",
+    body: "Bring a deal to a coaching session. We’ll listen to what the buyer said, practise how to handle it and agree what to look for on the next call.",
   },
 ];
 
@@ -124,7 +125,7 @@ function HowItWorks() {
           How You Can Work With Us
         </h2>
         <p className={`${T.lead} text-center max-w-3xl mx-auto mb-12`}>
-          We're selective about who we work with. If we don't think we can help, we'll tell you. If we do think we can help, we'll offer Phase 1 of our diagnostic, valued at well over £5,000, completely risk-free.
+          We’ll use the free call to work out whether we can help. If we can, we’ll explain what we recommend and what it costs before you decide.
         </p>
         <div className="grid md:grid-cols-3 gap-5 md:gap-6 mb-12">
           {phases.map((phase, i) => (
@@ -161,32 +162,32 @@ function HowItWorks() {
 const testimonials = [
   {
     name: "Jordan, FE Growth Partner",
-    result: "Chose Joe to coach hundreds of founders at his £50M agency.",
+    result: "Why Jordan chose Joe to coach founders.",
     mediaId: "wpge7ym6pc",
   },
   {
     name: "Vohkus",
-    result: "Took a team of graduates with zero experience to £1.2M monthly revenue in under a year. Including a £1M+ deal with oil and gas.",
+    result: "Joe’s work with the graduate sales academy.",
     mediaId: "h4akkgj8si",
   },
   {
     name: "Matej",
-    result: "Closed over £500K. Increased close rate and prices sixfold.",
+    result: "How Matěj approached the deals he was working on.",
     mediaId: "iyot7g3u08",
   },
   {
     name: "Steve",
-    result: "£100K in new business. £50K profit from four new clients.",
+    result: "What Steve changed about his sales conversations.",
     mediaId: "iu0mwb1pri",
   },
   {
     name: "Pipeline Formula",
-    result: "25 years in enterprise sales. Within two sessions he had million-pound questions he now uses on every call.",
+    result: "The questions an experienced seller added to his calls.",
     mediaId: "38848fuss2",
   },
   {
     name: "Luke, Swiftbrick",
-    result: "Won a £50K job the day after his workshop.",
+    result: "What Luke changed when quoting for building work.",
     mediaId: "la5vjca3pm",
   },
 ];
@@ -196,10 +197,10 @@ function SocialProof() {
     <Section>
       <div className="max-w-6xl mx-auto px-6 py-16 md:py-24">
         <h2 className={`${T.h2} mb-4 text-center`}>
-          Results From Founders Like You
+          What changed for these clients?
         </h2>
         <p className="text-base md:text-lg font-semibold text-ss-proof text-center mb-12">
-          <span className="text-white font-extrabold">300+</span> founders. <span className="text-white font-extrabold">£185M+</span> in revenue generated using this system.
+          Hear how they handled the conversations your team might be having today.
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {testimonials.map((t, i) => (
@@ -240,13 +241,13 @@ function AboutJoe() {
           </div>
           <div className="flex-1 text-center md:text-left">
             <h2 className={`${T.h2} mb-6`}>
-              About Joe Milnes — Founder of Revitk
+              Joe Milnes, founder of Revitk
             </h2>
             <p className={`${T.body} mb-4`}>
-              25 years in B2B sales. Built and scaled the sales engine at Vohkus as they went from £50M to £100M in under five years. Coached 300+ founders across SaaS, consultancies, agencies, and technical services. Trained teams of graduates who outsold experienced reps within months.
+              Joe was Head of Sales Enablement at Vohkus, where he ran the graduate academy. He now works with founders and sales teams through Sync Selling.
             </p>
             <p className={`${T.body} mb-4`}>
-              The Sync Selling system grew out of one observation: most deals die because the buyer can't get to "yes," and by not being able to decide, they default to "no." The salesperson hasn't given them the tools to decide. Every script, framework, and playbook we build is designed to eliminate "maybe" and help buyers decide. Sync Selling works across everything you say, show, or send to your prospects.
+              Take a call where a buyer said they’d put it to the board. Joe will ask what the board needed to decide and whether the buyer could make that case from what your rep sent them.
             </p>
             <p className={`${T.body} mb-8`}>
               If you're frustrated and feel something isn't quite right, we should talk.
@@ -261,7 +262,7 @@ function AboutJoe() {
 
 /* ─── SECTION 6: WHO THIS IS FOR ─── */
 const forYou = [
-  "You're a founder who still leads the selling, in a B2C or B2B business doing £500K to £5M",
+  "You lead a sales team or still do the selling yourself",
   "You're generating leads but your close rate is painful",
   "Deals stall after demos and proposals disappear into inboxes",
   "You've tried hiring salespeople and they can't replicate your results",
@@ -324,23 +325,24 @@ function Diagnostic() {
     <Section>
       <div className="max-w-4xl mx-auto px-6 py-16 md:py-24 text-center">
         <h2 className={`${T.h2} mb-6`}>
-          Start With a Risk-Free Diagnostic. Decide After.
+          What happens when I book a call?
         </h2>
         <p className={`${T.lead} mb-10`}>
-          Before you commit to anything, we'll diagnose your entire sales process — completely risk-free.
+          Your first conversation with Joe is free. The workshop is paid.
         </p>
         <Card className="px-7 py-8 md:px-10 md:py-9 mb-10 text-left divide-y divide-ss-feint">
           <p className="text-base md:text-[17px] text-ss-ink leading-relaxed pb-5">
-            You get a 90-minute workshop with Joe, a full diagnostic report, 80+ hours of market research on your buyers and competitors, and a wireframed sales playbook showing exactly what needs to happen at each stage.
+            Think of a deal you expected to win. What did the buyer say that made you think it was going ahead? We’ll start there.
           </p>
           <p className="text-base md:text-[17px] text-ss-ink leading-relaxed py-5">
-            If you're not convinced, walk away. Keep the report. No charge. No awkward conversation.
+            If we can help, you’ll get our recommendation and the exact cost in writing before you decide.
           </p>
           <p className="text-base md:text-[17px] text-ss-ink leading-relaxed pt-5">
-            85% of people who take the diagnostic continue into the full programme. We let the work speak for itself.
+            {WORKSHOP_REFUND} {PROGRAMME_REFUND}
           </p>
         </Card>
-        <BookButton>Book Your Qualification Call</BookButton>
+        <BookButton>Book your free call</BookButton>
+        <p className="mt-6"><a className={T.linkOnInk} href="/offer#before-you-decide">What the programme includes and how we work out the cost</a></p>
       </div>
     </Section>
   );
@@ -351,25 +353,22 @@ const faqs: { q: string; a: string[] }[] = [
   {
     q: `What is Sync Selling?`,
     a: [
-      `A B2B sales system built by Joe Milnes. The idea is simple: 75% of sales success comes from the system, not the person. So we build the entire process for you instead of teaching techniques and hoping you figure it out.`,
-      `It follows three stages. Hook: earn the right to a conversation. Wedge: help the prospect calculate what their problem is costing them. Match: position your solution as the obvious fix.`,
-      `You get word-for-word scripts, discovery frameworks, proposal templates, and CRM automation. The lot. At Vohkus, people with zero sales experience hit £1.2M a month using this system. They weren't talented. They were well-equipped.`,
+      `Sync Selling is a sales coaching programme from Joe Milnes, founder of Revitk. We work through your conversations with buyers and the material you send them, from the first enquiry to a decision.`,
+      `If your best rep spots something the others miss, we’ll work out how they spotted it and what the rest of the team can try.`,
     ],
   },
   {
-    q: `Why is Sync Selling different?`,
+    q: `How does Sync Selling work with an established B2B sales team?`,
     a: [
-      `Most methodologies teach you a framework and leave you to figure out the rest. MEDDIC gives you a checklist but doesn't tell you what to say. Sandler teaches psychology but expects you to build your own materials. Challenger tells you to "teach, tailor, take control" then waves goodbye.`,
-      `Sync Selling covers everything you say, send, or show to a prospect during the sales process. Word-for-word scripts, discovery frameworks, proposals, champion toolkits, CRM sequences. It also borrows the best bits from other methodologies and weaves them into something you can actually use on Monday morning.`,
-      `MEDDIC falls apart on short sales cycles. Gap Selling needs deep access you often don't have. BANT breaks when prospects aren't actively shopping. Sync Selling was built for all of those situations.`,
+      `Take the last proposal your team expected to win. What did the buyer say that made your rep think they’d go ahead? We’ll listen back with you and see what happened next.`,
+      `Say the buyer needed their finance director’s approval. Did your rep find out what the director needed to know? If they did, let’s look at whether the proposal gave the buyer the answers. If they didn’t, we’ll practise that part of the conversation.`,
     ],
   },
   {
-    q: `What results has Sync Selling achieved?`,
+    q: `How can I check whether the coaching is working?`,
     a: [
-      `Over £185M in revenue across 300+ founders. Steve Williams used it to scale Vohkus from £40M to £100M. Graduates with no sales experience were billing £1.2M a month within their first year.`,
-      `Matej increased his close rate and prices sixfold. Brooks Van Norman called it the most valuable resource he'd ever invested in. Steve closed £100K from four new clients.`,
-      `Close rates typically move from under 10% to north of 45% within eight weeks. When 75% of the result comes from the playbook, you stop needing rockstar salespeople.`,
+      `Pick a change you can hear on a call. If a buyer needs someone else to agree, does your rep find out what that person needs to decide?`,
+      `Listen to the next calls where that comes up. Then check whether the buyer took the step they agreed to. Look at orders separately once those deals have had time to close.`,
     ],
   },
   {
@@ -390,43 +389,31 @@ const faqs: { q: string; a: string[] }[] = [
     ],
   },
   {
-    q: `What is gap quantification?`,
+    q: `How do I put a value on the gap?`,
     a: [
-      `Instead of telling prospects what your product does, you help them calculate what their problem is costing them. In actual numbers.`,
-      `If they're losing three deals a month to ghosting at £50K each, that's £150K per month. £1.8M a year. That number changes everything. Price objections disappear. Urgency becomes real. And their champion can tell the CFO "we're losing £150K a month doing nothing."`,
-      `The key: the prospect calculates this number themselves. If you hand them a number, it's a sales pitch. If they arrive at it through your questions, it's their business case.`,
+      `Ask what’s happening now and where they think they could realistically get to. Then ask how much of the difference they could have avoided.`,
+      `If a team lost a tender, what would they have had to change to win it? Find that out before counting the value of the job as a saving.`,
     ],
   },
   {
-    q: `How much does the programme cost?`,
+    q: `What happens in the first workshop?`,
     a: [
-      `Week 1 is a full GTM Diagnostic Workshop — risk-free. Normally a £3,500 standalone service. You get a sales process audit, wireframed playbook, 80+ hours of voice-of-customer research, competitive analysis, and AI persona models. If it's not for you, walk away. You keep everything.`,
-      `If you continue, the Done-For-You Accelerator is £7,500 for founding members (normally £15,000). That includes every script, CRM setup, discovery frameworks, demo scripts, champion toolkits, and 12 weeks of direct support with WhatsApp access to Joe.`,
-      `There's also a Done-With-You programme at £7,500 where you build the system with coaching guidance.`,
-    ],
-  },
-  {
-    q: `What do you get in Week 1?`,
-    a: [
-      `A full GTM Diagnostic Workshop. Completely risk-free. Five deliverables:`,
-      `A complete sales process audit showing where you're leaving money on the table. A wireframed playbook mapping every stage and asset. Voice-of-customer research based on 80+ hours of analysis. A competitive analysis and objection plan. And AI-enhanced persona models with buying triggers and career fears.`,
-      `If you look at all of that and decide it's not for you, walk away. No charge. No questions. You keep everything.`,
+      `We’ll work through how you sell today. Take a deal that went quiet after a demo. What happened on the call, what did your rep send and what did the buyer agree to do next?`,
+      `That helps us decide what to work on first. Sometimes your rep asked exactly the right questions and the proposal left out what the buyer needed to show a colleague.`,
     ],
   },
   {
     q: `How do I improve my close rate?`,
     a: [
-      `Accept that 50-70% of your pipeline was never going to buy. They're polite. They'll take your calls. But they were never going to sign. The fastest fix is to disqualify them earlier.`,
-      `Qualify on four things. Can they explain what the problem is costing them? Do you know what solving it means for them personally? Have you mapped every decision-maker? And do you know what they'll do if they don't pick you?`,
-      `If any of those answers are unclear, the deal isn't qualified. It's just a conversation.`,
+      `Take the last deal you expected to win. Ask your rep to play the bit of the conversation that made them think the buyer would go ahead.`,
+      `Listen to what came next. Did the buyer say they’d place the order, or did they agree to another conversation? What would have to happen between the two?`,
     ],
   },
   {
-    q: `What's the best sales methodology for founders?`,
+    q: `What should I give my first sales hire?`,
     a: [
-      `You don't need to be a good salesperson. You need an effective sales process. Most founders hear "sales methodology" and picture role plays and closing tricks. That's technique. It only improves how you say things.`,
-      `What matters more is what you say. Get the playbook right and you're 75% of the way there. Sync Selling builds the entire system for you — scripts, discovery questions, proposals, follow-up sequences, champion toolkits.`,
-      `At Vohkus, people with zero experience hit £1.2M a month. Not because they were naturals. Because the system did the heavy lifting.`,
+      `Start with a call you’d be happy for them to run. Pick the moment a buyer’s answer changed what you did next. Ask the new rep what they’d do and compare notes.`,
+      `Now try the same question with a different answer. Can they explain what they’d change and why?`,
     ],
   },
   {
@@ -440,9 +427,8 @@ const faqs: { q: string; a: string[] }[] = [
   {
     q: `What is the cost of inaction?`,
     a: [
-      `The price a prospect pays every month they don't solve their problem. It's different from ROI. ROI is a future promise. The cost of inaction is a present reality they're already paying.`,
-      `The prospect calculates this number themselves during discovery. If they're losing three deals a month at £50K each, that's £150K per month. £1.8M a year. Their number, not yours.`,
-      `44% of B2B deals are lost to indecision, not competitors. The cost of inaction is how you turn indecision into action.`,
+      `It’s what staying as they are costs the buyer. Take a real example and ask what happened as a result. A delayed quote might cost an evening’s work, a lost order or very little.`,
+      `Ask the buyer how often that happens and what they reckon it costs them.`,
     ],
   },
 ];

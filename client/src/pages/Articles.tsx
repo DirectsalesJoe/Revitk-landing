@@ -8,8 +8,8 @@ import { BUTTON, Card, T } from '@/components/brand/ui';
 const articles = [
   {
     id: 'building-a-sales-process',
-    title: 'How to Build a Sales Process That Closes One in Two Prospects',
-    description: 'A deep dive into the 5-stage framework that took a sales team from zero to £1.2M a month.',
+    title: 'How to Build a Sales Process Your Team Can Use',
+    description: 'How to interview customers, choose where to find buyers and turn what your reps learn on a discovery call into a proposal.',
     date: 'March 1, 2026',
     readTime: '9 min read',
     author: 'Joe Milnes',

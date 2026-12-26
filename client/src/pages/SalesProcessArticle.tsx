@@ -10,37 +10,6 @@ const SalesProcessArticle: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to Build a Sales Process That Closes One in Two Prospects",
-    "description": "A deep dive into the 5-stage framework that took a sales team from zero to £1.2M a month.",
-    "image": "https://img.youtube.com/vi/r1wea1evlgk/maxresdefault.jpg",
-    "author": {
-      "@type": "Person",
-      "name": "Joe Milnes",
-      "url": "https://revitk.com"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Revitk",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://revitk.com/logo.png"
-      }
-    },
-    "datePublished": "2026-03-01",
-    "video": {
-      "@type": "VideoObject",
-      "name": "How to Build a Sales Process That Closes One in Two Prospects",
-      "description": "Joe Milnes walks through the 5-stage sales process framework.",
-      "thumbnailUrl": "https://img.youtube.com/vi/r1wea1evlgk/maxresdefault.jpg",
-      "uploadDate": "2026-03-01",
-      "contentUrl": "https://youtu.be/r1wea1evlgk",
-      "embedUrl": "https://www.youtube.com/embed/r1wea1evlgk"
-    }
-  };
-
   return (
     <div className="min-h-screen bg-ss-ink text-white selection:bg-ss-biro selection:text-white">
 
@@ -61,7 +30,7 @@ const SalesProcessArticle: React.FC = () => {
           {/* Header */}
           <header>
             <h1 className={`${T.h1Page} mb-8`}>
-              How to Build a Sales Process That Closes One in Two Prospects
+              How to Build a Sales Process Your Team Can Use
             </h1>
             
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4 text-sm text-ss-muted-ink border-y border-ss-hairline py-6">
@@ -87,14 +56,14 @@ const SalesProcessArticle: React.FC = () => {
           <div className="max-w-4xl mx-auto px-4 md:px-6 pb-12 md:pb-20">
           <Card className="px-6 py-9 md:px-14 md:py-14 text-ss-ink text-[17px] md:text-lg leading-[1.7]">
             <p className="text-xl md:text-[22px] leading-relaxed mb-8 font-medium text-ss-ink">
-              When I took over the sales team at Vohkus Academy, there was no pipeline. No playbook. No repeatable anything. Just a group of people making calls and hoping something would stick. Ten months later that team was generating £1.2 million a month. The product didn't change. The market didn't change. What changed was we installed a process.
+              If you handed your last enquiry to a new rep, how would they know what to ask the buyer and what to do with the answer?
             </p>
 
             <p className="mb-8">
-              That same process went on to take the wider Vohkus business from £40 million to £100 million in revenue before their exit. After dealing with over 300 founders who are trying to break free of networking, word of mouth and referrals as their only source of revenue, the patterns are impossible to ignore. The ones who install a process scale. The ones who keep winging it stay stuck. Every time.
+              Pick a sale you won and one you expected to win. Walk through each with the rep who handled it. What did the buyer tell them? Where did the conversations start to differ?
             </p>
 
-            <p className="mb-8 font-bold text-ss-ink">So here it is. Five stages. No fluff.</p>
+            <p className="mb-8 font-bold text-ss-ink">Here’s how I’d build a sales process your team can use on the next enquiry.</p>
 
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-[-0.02em] leading-tight text-ss-ink mt-14 mb-5">Most Founders Sell on Conviction Alone</h2>
             <p className="mb-6">
@@ -139,10 +108,10 @@ const SalesProcessArticle: React.FC = () => {
               Each has trade-offs. Referrals are high-converting but impossible to scale predictably. Cold outreach is cheap but slow to build momentum. Paid ads are fast but expensive to learn. Organic content is free but takes months to compound.
             </p>
             <p className="mb-6">
-              Pick the one that matches your situation right now. Not the one that sounds best in a podcast. If you're bootstrapped and have more time than money, you're doing outbound. If you've got budget and want speed, paid ads on Meta are producing results for B2B that most people don't expect. 72% of B2B decision-makers are active on Meta and Instagram. That number surprises people, but the data is clear.
+              If you've got more time than money, start by getting in touch with buyers directly. If you've got a budget to test paid ads, track how many of those enquiries turn into conversations with people you can help.
             </p>
             <p className="mb-8">
-              We've used most channels at different stages. Right now, Meta ads are our primary acquisition channel because the targeting is absurdly precise and the cost per qualified conversation is lower than anything else we've tested. But I've cold called for years and it works too. The channel matters less than the process you run once someone enters your world.
+              Most of my clients come through Meta ads. If you click through to a landing page, what would you need to see there before you’d book a call with somebody you’ve never met?
             </p>
 
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-[-0.02em] leading-tight text-ss-ink mt-14 mb-5">Stage Three: The Discovery Framework</h2>
@@ -162,7 +131,7 @@ const SalesProcessArticle: React.FC = () => {
               Now, I'll be honest. I've spent years working on this and I still find it challenging. Discovery is a skill that takes real practice. Some of the questions you need to ask feel uncomfortable, especially around money. Revenue numbers. Budget. What inaction is costing them. Founders in particular tend to shy away from those questions because it feels impolite.
             </p>
             <p className="mb-6">
-              A technique I picked up from Thomas Freeze's Question Based Selling has been invaluable here. He calls them <strong>humbling disclaimers</strong>. Before asking anything that feels bold, you simply say "Do you mind if I ask?" That's it. Nine times out of ten the prospect says "Of course, go ahead." And the one time they push back, you haven't lost anything because you asked permission first.
+              A technique I picked up from Thomas Freese's Question Based Selling has been invaluable here. He calls them <strong>humbling disclaimers</strong>. Before asking anything that feels bold, you simply say "Do you mind if I ask?" That's it. If they’re uncomfortable, explain why the answer matters to what you’d recommend.
             </p>
             <p className="mb-8">
               Think of it like being a dressmaker. You wouldn't ask someone their measurements at a dinner party. But if someone walks into your shop wanting a suit made, you'd be failing them if you didn't take precise measurements. Discovery works the same way. If you're there to diagnose whether you can help, asking direct questions isn't rude. It's your job.
@@ -201,7 +170,7 @@ const SalesProcessArticle: React.FC = () => {
 
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-[-0.02em] leading-tight text-ss-ink mt-14 mb-5">What Actually Matters</h2>
             <p>
-              The framework is five stages: research your customers, pick your channel, run a proper discovery, match your solution to their problem, then automate the repetitive bits. That sequence has worked across 60+ industries and over £185 million in revenue. Not because it's clever or complicated. Because it forces you to understand the buyer before you try to sell to them. And that, honestly, is what 90% of founders skip.
+              Go back to the two sales you picked at the start. What did one rep find out that changed what they showed the buyer? Write down the question they asked and the answer that made the difference. Listen for the next time it comes up and see what your team does with it.
             </p>
 
           </Card>
@@ -221,7 +190,7 @@ const SalesProcessArticle: React.FC = () => {
                   width="100%" 
                   height="100%" 
                   src="https://www.youtube.com/embed/r1wea1evlgk" 
-                  title="How to Build a Sales Process" 
+                  title="How to Build a Sales Process Your Team Can Use"
                   frameBorder="0" 
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                   allowFullScreen
@@ -238,15 +207,15 @@ const SalesProcessArticle: React.FC = () => {
             <div className="max-w-4xl mx-auto px-6 py-16 md:py-24 text-center">
               <h3 className={`${T.h2} mb-6`}>Want This Built For Your Business?</h3>
               <p className={`${T.lead} mb-10 max-w-2xl mx-auto`}>
-                If you're a founder doing the sales yourself and you want a process that converts one in every two prospects you quote, let's talk.
+                Think of a deal you expected to win that went quiet. On a free call, we’ll talk through what happened and where it might help to change the way you sell.
               </p>
               <div className="flex flex-col md:flex-row gap-4 justify-center">
                 <a href="https://app.revitk.com/widget/bookings/syncselling" target="_blank" rel="noopener noreferrer" className={BUTTON}>
-                    Book Your Free Consultation
+                    Book a free call with Joe
                 </a>
               </div>
               <p className="mt-8 text-sm text-ss-muted-ink flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-white" /> No results, no pay guarantee.
+                <CheckCircle2 className="w-4 h-4 text-white" /> <a href="/offer#before-you-decide" className={T.linkOnInk}>What the programme costs and how the guarantee works</a>
               </p>
             </div>
             </Section>

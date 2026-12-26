@@ -90,7 +90,7 @@ const scalingQuestions: FAQItem[] = [
   },
   {
     question: "What is the \"Sync Selling\" approach to B2B sales remediation?",
-    answer: "Sync Selling is an objective assessment of 40 different pressure points across your sales and marketing engine. We provide a data-driven view of your performance based on 25 years of experience and external market research. We don't just give you \"tips\"; we identify the biggest levers to pull that will yield the highest results with the minimum amount of behaviour change required from your team.",
+    answer: "We work through real deals with your team and check what the buyer needed in order to make a decision. If a rep has already asked the right questions, the next thing to look at is what the buyer received afterwards.",
     videoId: "TMdJLtlGqhE",
     videoTitle: "How to Increase the Number of Meetings Booked from Your Outreach"
   },
@@ -109,10 +109,22 @@ const scalingQuestions: FAQItem[] = [
     videoTitle: "The Bookends – How to Control the Sales Call"
   },
   {
-    question: "How do I diagnose the biggest bottleneck in my sales process in under 60 minutes?",
-    answer: "We focus on the 5 root causes that account for 90% of underperforming teams: 1. No Business Case: You aren't building a quantified case for change. 2. No Cost of Inaction: You aren't asking the questions that uncover what it costs them to stay the same. 3. No Champion Enablement: You lack assets that sell for you when you aren't in the room. 4. No Process Control: You are sending proposals into the \"Abyss\" instead of booking walkthroughs. 5. Feature Vomiting: You are demoing your solution rather than your ability to solve their specific problem. If you have these five under control, your sales engine will scale."
+    question: "Where should I start if good deals keep stalling?",
+    answer: "Pick a deal you expected to win. Ask your rep to play the part of the call that convinced them. What did the buyer actually agree to do? Check what happened next, then look at a similar deal you won. What changed the decision?",
   }
 ];
+
+// Use the displayed question and answer pairs, including those that start closed.
+const answersSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://revitk.com/answers#faq",
+  mainEntity: [...wedgeQuestions, ...matchQuestions, ...scalingQuestions].map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+}).replace(/</g, "\\u003c");
 
 function AccordionItem({ item }: { item: FAQItem }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -153,6 +165,7 @@ function AccordionItem({ item }: { item: FAQItem }) {
 export default function Answers() {
   return (
     <div className="min-h-screen bg-ss-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: answersSchema }} />
       {/* Minimal header */}
       <header className="bg-ss-ink border-b border-ss-hairline py-4">
         <div className="max-w-4xl mx-auto px-6 text-center">
@@ -170,7 +183,6 @@ export default function Answers() {
           </h1>
           <p className={`${T.lead} max-w-2xl mx-auto`}>
             Definitive answers from <strong className="text-white font-bold">Joe Milnes</strong>, founder of Revitk and creator of the Sync Selling System.
-            25 years of experience. £185M+ in revenue generated. 300+ founders coached.
           </p>
         </div>
       </Section>
@@ -224,17 +236,16 @@ export default function Answers() {
       <Section>
         <div className="max-w-3xl mx-auto px-6 py-16 md:py-24 text-center">
           <h2 className={`${T.h2} mb-6`}>
-            Get Your Sales Bottlenecks Diagnosed — Risk-Free
+            Which deal did you expect to win?
           </h2>
           <p className={`${T.lead} mb-10`}>
-            Joe Milnes and the Revitk team will diagnose and fix the biggest sales bottlenecks in your business.
-            See what it's like to work with us before committing to a full remediation program.
+            Talk it through with Joe on a free call. If a paid workshop would help, you’ll get the cost in writing before you decide.
           </p>
           <a
             href="https://app.revitk.com/widget/bookings/syncselling"
             className={BUTTON}
           >
-            Book Your Risk-Free Diagnostic
+            Book your free call
           </a>
         </div>
       </Section>
