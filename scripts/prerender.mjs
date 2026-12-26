@@ -33,9 +33,9 @@ const PAGES = [
   {
     route: "/offer",
     file: "offer.html",
-    title: "The Sync Selling System | Revitk",
+    title: "Sync Selling with Joe Milnes | Programme, cost and guarantee",
     description:
-      "Close one in every two prospects you quote. Inside eight weeks. We find where your sales process leaks money. We build the fix. We stay until it works.",
+      "See how Joe Milnes coaches B2B sales teams, what affects your fee and how to stop within 14 days from the day of your workshop for a full programme refund.",
   },
   {
     route: "/answers",
@@ -61,15 +61,15 @@ const PAGES = [
   {
     route: "/articles/building-a-sales-process",
     file: "articles/building-a-sales-process.html",
-    title: "How to Build a Sales Process That Closes One in Two Prospects | Revitk",
+    title: "How to Build a Sales Process Your Team Can Use | Revitk",
     description:
-      "A deep dive into the 5-stage framework that took a sales team from zero to £1.2M a month.",
+      "How to interview customers, choose where to find buyers and turn what your reps learn on a discovery call into a proposal.",
   },
   {
     route: "/proof",
     file: "proof.html",
     title: "Will Sync Selling Work For My Business? | Revitk",
-    description: "300+ founders. 60 industries. £185M+ in revenue generated.",
+    description: "Watch clients describe working with Joe Milnes and what changed in their sales conversations.",
   },
   {
     route: "/privacy",
@@ -196,6 +196,21 @@ for (const page of PAGES) {
     );
   }
   const headExtras = [READY_GUARD];
+  if (page.route === "/") {
+    const org = SITE + "/#organization";
+    const joe = SITE + "/#joe-milnes";
+    const identity = {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Organization", "@id": org, name: "Revitk", legalName: "Revitk Ltd",
+          url: SITE + "/", founder: { "@id": joe } },
+        { "@type": "Person", "@id": joe, name: "Joe Milnes", worksFor: { "@id": org } },
+        { "@type": "Service", name: "Sync Selling", serviceType: "Sales coaching for founders and B2B sales teams",
+          provider: { "@id": org }, url: SITE + "/offer" },
+      ],
+    };
+    headExtras.push(`<script type="application/ld+json">${JSON.stringify(identity)}</script>`);
+  }
   if (page.hidden) {
     headExtras.push('<meta name="robots" content="noindex, nofollow" />');
   } else {

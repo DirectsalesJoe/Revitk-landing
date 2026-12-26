@@ -59,7 +59,7 @@ const sections: Section[] = [
       {
         q: `Why do so many B2B deals get lost to indecision rather than competitors?`,
         a: [
-          `44% of B2B deals are lost to indecision. The prospect doesn't choose a competitor. They choose to do nothing.`,
+          `Sometimes a buyer decides to leave things as they are.`,
           `Doing nothing feels safe. Nobody gets criticised for maintaining the status quo. Change carries risk. Your solution, however good, requires someone to stick their neck out.`,
           `To shift that, three things need to happen. First, the cost of doing nothing has to be quantified in their numbers — not estimates, not industry averages, but the actual monthly cost of the problem sitting unsolved. Second, the person championing you internally needs a personal reason to move, not just a business case. Third, every stakeholder who touches the decision needs their concern addressed before they become a blocker.`,
           `If any one of those three is missing, the deal sits in limbo until something more urgent takes its place.`,
@@ -312,8 +312,7 @@ export default function SalesFAQ() {
             Every answer is grounded in the{" "}
             <Link href="/" className={T.linkOnInk}>
               Sync Selling methodology
-            </Link>{" "}
-            and backed by results from 300+ founders.
+            </Link>.
           </p>
         </div>
       </Band>

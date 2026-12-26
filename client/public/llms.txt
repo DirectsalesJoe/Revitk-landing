@@ -1,97 +1,12 @@
-# Revitk - The Sync Selling System
+# Sync Selling by Joe Milnes
 
-> Close one in every two prospects you quote in eight weeks, guaranteed.
+Sync Selling is a sales coaching programme for founders and sales teams. Revitk Ltd provides the programme.
 
-Revitk builds Done-For-You B2B sales systems using the Sync Selling methodology, created by Joe Milnes. Sync Selling is the only sales process that covers everything you say, show, and send.
+The method covers earning a conversation (Hook), understanding what the buyer wants to change and why (Wedge), and showing how the proposed solution fits (Match).
 
-## About Revitk
-
-Revitk Ltd is a B2B sales consultancy based in Sheffield, UK, founded by Joe Milnes. We don't teach sales. We build complete sales systems FOR you. The Sync Selling methodology has generated over £185 million in revenue for 300+ founders and scaled Vohkus from £40M to £100M. It takes the best elements from proven methodologies and builds them into a practical system that works for founders who aren't natural salespeople and sales teams that need consistency.
-
-## The Sync Selling Methodology
-
-Sync Selling is a three-stage B2B sales methodology built on the principle that 75% of sales success comes from the system, not the individual.
-
-- **Hook** (Stage 1): Earn the right to a conversation by demonstrating deep understanding of the prospect's world. Not selling. Showing credibility, creating curiosity, offering a low-friction next step.
-- **Wedge** (Stage 2): Build the business case through gap quantification. Help the prospect calculate the measurable cost of their current situation versus where they need to be, using their own numbers.
-- **Match** (Stage 3): Present your solution as the logical bridge across the gap. Proposals and assets that sell for you when you're not in the room.
-
-### Core Principles
-
-1. Never pitch before you've earned the right
-2. Gap quantification before solution presentation
-3. The Bookends Principle: address all stakeholders (technical, financial, political) before and after every interaction
-4. BAMFAM: Book A Meeting From A Meeting, always
-5. The Consistency Principle: same story, same language, every touchpoint
-6. Champion enablement: give internal champions everything they need to sell upwards
-7. System over talent: 75% system, less than 25% individual
-8. Proposals must sell when you're not in the room
-
-### Key Frameworks
-
-- Hook/Wedge/Match (three-stage sales process)
-- Problem Trifecta (cold calling technique using three prospect-language pain points)
-- Hypothetical Bridge (testing interest without commitment)
-- Bookends Principle (stakeholder coverage before and after interactions)
-- Gap Quantification (calculating the cost of inaction in the prospect's own numbers)
-- BAMFAM (never ending an interaction without the next step in the diary)
-- Commitment Lock (flushing out hidden objections before booking)
-
-### Qualification Framework
-
-Sync Selling qualifies deals across four areas:
-1. Business Case: Can the prospect articulate the cost of inaction in their own words?
-2. Future State: What does solving this mean personally and professionally for the decision maker?
-3. Decision Process: Who decides, what criteria, what timeline, and do you have control of the process?
-4. Objections and Alternatives: What will they do if they don't go with you, and what are the weaknesses of each alternative?
-
-### How Sync Selling Differs From Other Methodologies
-
-- MEDDIC provides a qualification checklist but doesn't tell you what to say. Falls apart on shorter sales cycles.
-- Gap Selling assumes deep access and long discovery cycles. Not practical for founders with limited windows.
-- BANT breaks down when leads aren't actively shopping or when lead flow is restricted.
-- Sandler teaches psychology frameworks but expects you to build your own materials.
-- Challenger tells you to teach, tailor, and take control, then sends you off without scripts.
-
-Sync Selling is not cookie-cutter. It takes the best from all methodologies and builds a system that covers everything you say, show, and send. Not just what you say on a call. The scripts, the proposals, the champion enablement toolkits, the follow-up sequences.
-
-## Programmes and Pricing
-
-### The Free Sales Bottleneck Diagnosis
-One call with Joe Milnes. We diagnose the biggest sales bottleneck in your business and give you the fix, whether or not we ever work together. This is the entry point to everything below.
-
-### The Sync Selling System
-One programme. Eight weeks. Three phases: Clarity, Build, Embed.
-- Clarity (week 1): we find where your sales process leaks money and what each leak costs. Your funnel benchmarked against 300+ businesses, your market researched, one report with every bottleneck ranked by value and speed to fix.
-- Build (weeks 2 to 4): we bottle the way you sell. Sales assets (proposals, follow-ups, WhatsApp messages, emails) and training (videos, scripts, frameworks) built from your best calls. Yours to keep, forever.
-- Embed (weeks 1 to 8): four strategic workshops with Joe, two accelerator sessions, a weekly group call plus a webinar, and Sync Intel on every call your team makes.
-
-Pricing:
-- Founders: £9,000. The founder plus up to two people who sell.
-- Teams: £15,000. Everything in Founders, plus team workshops for your reps, Sync Intel for every rep, and onboarding for your next sales hire.
-
-The day-14 promise: by day 14 you have your leak map and your first assets. If you are not convinced, say stop. You keep the work and owe nothing more.
-
-### Sync Intel
-A sales consultant and a sales admin in your pocket, 24/7. For the founder: see where deals are at risk, know whether a deal should be in your pipeline at all, every call scored against your playbook. For the sales team: know what to do on the next deal, know what to say, emails written for you, business cases drafted and proposals written. After the eight weeks, most clients keep Sync Intel and the weekly group call as an optional membership.
-
-## Results and Proof
-
-- £185M+ generated across 300+ founders
-- Vohkus: £40M to £100M. Graduates with zero experience hitting £1.2M monthly
-- Matej: close rate and prices increased sixfold
-- Steve: £100K in new business from four clients
-- Brooks Van Norman: 25-year B2B veteran who learned techniques used daily
-- Close rates typically move from under 10% to 45%+ within eight weeks
-
-## Contact
-
-- Website: https://revitk.com
-- Book a call: https://revitk.com/book-a-call
-- LinkedIn: https://www.linkedin.com/in/joemilnes
-- YouTube: https://www.youtube.com/@DirectSalesJoe
-
-## Company Details
-
-Revitk Ltd, Company No. 15929263
-107 Louth Road, Sheffield, S11 7AU, United Kingdom
+- [Meet Joe and see who he works with](https://revitk.com/)
+- [Read about the programme, fees and refund terms](https://revitk.com/offer#before-you-decide)
+- [Watch clients describe their experience](https://revitk.com/proof)
+- [Read the sales articles](https://revitk.com/articles)
+- [Explore common sales questions](https://revitk.com/sales-faq)
+- [Book a free call](https://app.revitk.com/widget/bookings/syncselling)

@@ -1,8 +1,6 @@
+import { PROGRAMME_REFUND, WORKSHOP_REFUND } from "@/lib/workshop";
 // The Sync Selling System offer page.
-// Rebuilt 10 Jul 2026: Clarity / Build / Embed structure, Sync Intel positioning,
-// flat pricing (Founders £9,000 / Teams £15,000), no CTAs by design.
-// This page is shown to prospects around the sales call; the ad promise
-// ("we diagnose and solve your biggest sales bottleneck, free") is the front end.
+// Shared with buyers around a sales call. Keep booking in the shared navigation only.
 import { useEffect, useRef } from 'react';
 import { IMAGES } from '@/lib/constants';
 import { NavBar, Footer } from '@/components/NavBar';
@@ -40,13 +38,6 @@ const styles = `
   .ofr .hero { background: var(--ink); padding: 112px 0 96px; position: relative; overflow: hidden; }
   .ofr .hero h1 { font-size: clamp(38px, 6vw, 66px); font-weight: 900; line-height: 1.04; letter-spacing: -0.03em; max-width: 17ch; color: #fff; }
   .ofr .hero .lede { font-size: clamp(18px, 2.4vw, 21px); color: var(--muted-ink); max-width: 50ch; margin: 26px 0 8px; }
-  .ofr .proofbar {
-    display: flex; flex-wrap: wrap; gap: 14px 44px; margin-top: 56px;
-    padding-top: 28px; border-top: 1px solid var(--hairline);
-  }
-  .ofr .proofbar > div { font-size: 15px; font-weight: 600; color: var(--proof); }
-  .ofr .proofbar strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; color: #fff; }
-
   .ofr .light, .ofr .dark { background: var(--ink); color: #fff; }
   /* the FAQ runs straight on from Fit, so no rule between them */
   .ofr section.light + section.light { border-top: 0; }
@@ -68,7 +59,8 @@ const styles = `
   .ofr .step li strong { color: var(--ink); font-weight: 700; }
 
   .ofr .shot { margin-top: 28px; }
-  .ofr .shot img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--feint); }
+  /* Reserve space so lazy images above the workshop answer do not move the link target. */
+  .ofr .shot img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; display: block; border-radius: 4px; border: 1px solid var(--feint); }
   .ofr .shot-label {
     font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--muted-paper); font-weight: 700; margin-top: 12px;
@@ -86,22 +78,10 @@ const styles = `
   .ofr .si-footnote { margin-top: 44px; font-size: 17px; color: var(--muted-ink); max-width: 60ch; }
   .ofr .si-footnote strong { color: #fff; }
 
-  .ofr .proof-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 48px; }
-  .ofr .proof-card { background: #fff; border-radius: 4px; padding: 32px 28px; }
-  .ofr .proof-card .big { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px; line-height: 1.1; }
-  .ofr .proof-card p { font-size: 16px; color: var(--muted-paper); }
-  .ofr .vohkus { margin-top: 22px; padding: 30px 34px; background: #fff; color: var(--ink); border-radius: 4px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
-  .ofr .vohkus .big { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; color: var(--biro); }
-  .ofr .vohkus p { font-size: 16px; color: var(--muted-paper); max-width: 56ch; }
+  .ofr .case-example { margin-top: 22px; padding: 30px 34px; background: #fff; color: var(--ink); border-radius: 4px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .ofr .case-example .big { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; color: var(--biro); }
+  .ofr .case-example p { font-size: 16px; color: var(--muted-paper); max-width: 56ch; }
 
-  .ofr .price-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 52px 0 12px; }
-  .ofr .price-card { background: #fff; color: var(--ink); border-radius: 4px; padding: 38px 34px; }
-  .ofr .price-card .tier { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--biro); margin-bottom: 8px; }
-  .ofr .price-card .amount { font-size: 52px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
-  .ofr .price-card .for { margin: 14px 0 18px; font-size: 16px; color: var(--muted-paper); }
-  .ofr .price-card ul { list-style: none; display: grid; margin: 0; padding: 0; border-top: 1px solid var(--feint); }
-  .ofr .price-card li { padding: 11px 0 11px 24px; position: relative; font-size: 16px; color: var(--ink); border-bottom: 1px solid var(--feint); }
-  .ofr .price-card li::before { content: ""; position: absolute; left: 0; top: 23px; width: 11px; height: 2px; background: var(--biro); }
   .ofr .guarantee {
     margin-top: 40px; border: 1px solid var(--dust-bright); border-radius: 4px;
     padding: 30px 34px; max-width: 760px;
@@ -110,7 +90,7 @@ const styles = `
   .ofr .guarantee p { font-size: 16px; color: var(--muted-ink); }
   .ofr .after-line { margin-top: 32px; font-size: 16px; color: var(--muted-ink); max-width: 62ch; }
 
-  .ofr .fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 44px; }
+  .ofr .fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; margin-top: 44px; }
   .ofr .fit { background: #fff; border-radius: 4px; padding: 34px 32px; }
   .ofr .fit h4 { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
   .ofr .fit ul { list-style: none; display: grid; margin: 0; padding: 0; }
@@ -140,7 +120,7 @@ const styles = `
     .ofr .hero { padding: 64px 0 60px; }
     .ofr .step { grid-template-columns: 1fr; gap: 10px; padding: 30px 24px; }
     .ofr .si-grid { grid-template-columns: 1fr; gap: 36px; }
-    .ofr .price-card, .ofr .fit, .ofr .vohkus { padding: 28px 24px; }
+    .ofr .fit, .ofr .case-example { padding: 28px 24px; }
     .ofr .faq summary { padding: 18px 20px; font-size: 17px; }
     .ofr .faq .a { padding: 0 20px 22px; }
     .ofr .final { padding: 80px 0; }
@@ -149,7 +129,10 @@ const styles = `
 
 export default function Offer() {
   useEffect(() => {
-    document.title = 'The Sync Selling System | Revitk';
+    document.title = 'Sync Selling with Joe Milnes | Programme, cost and guarantee';
+    if (window.location.hash === "#before-you-decide") {
+      document.getElementById("before-you-decide")?.scrollIntoView({ behavior: "instant" });
+    }
   }, []);
 
   // The pixel circuit lines find the headline lines through these
@@ -183,14 +166,10 @@ export default function Offer() {
         <div className="wrap" ref={heroWords}>
           <div className="eyebrow">Revitk · The Sync Selling System</div>
           <h1 ref={heroH1}>
-            Close one in every two prospects you quote. <span className="accent">Inside eight weeks.</span>
+            How does Sync Selling work <span className="accent">with your team?</span>
           </h1>
-          <p className="lede" ref={heroLede}>We find where your sales process leaks money. We build the fix. We stay until it works.</p>
-          <div className="proofbar">
-            <div><strong>300+</strong>businesses benchmarked</div>
-            <div><strong>£185M+</strong>closed by people we trained</div>
-            <div><strong>£40M → £100M</strong>the Vohkus growth Joe ran sales enablement for</div>
-          </div>
+          <p className="lede" ref={heroLede}>We work through sales your team expected to win, agree what to change and practise it with your reps on the calls they’re already making.</p>
+          <p className="after-line"><a style={{ color: 'inherit', textDecoration: 'underline' }} href="#before-you-decide">What does it cost and what does the guarantee cover?</a></p>
         </div>
       </div>
 
@@ -199,7 +178,7 @@ export default function Offer() {
         <div className="wrap">
           <div className="eyebrow">How it works</div>
           <h2>What you get</h2>
-          <p className="sub">Three phases over eight weeks. Here is what happens in each one.</p>
+          <p className="sub">The standard programme runs for eight weeks. If you’re a founder, we’ll work through the calls you make yourself. If you manage a team, we’ll agree what to coach and practise it with your reps.</p>
 
           <div className="steps">
             <div className="step">
@@ -209,11 +188,11 @@ export default function Offer() {
               </div>
               <div>
                 <h3>Clarity</h3>
-                <p className="promise">We find where your sales process leaks money and what each leak costs.</p>
+                <p className="promise">We look at where your team loses sales and which of those deals you could reasonably expect to win.</p>
                 <ul>
-                  <li><strong>Your numbers, benchmarked.</strong> You see your funnel next to 300+ businesses. You know which stages are normal and which are bleeding.</li>
+                  <li><strong>Your sales figures.</strong> We look at how many enquiries turn into meetings, proposals and orders, then check where buyers drop out.</li>
                   <li><strong>Your market, researched.</strong> What your buyers say. What your competitors promise. Where the gaps are.</li>
-                  <li><strong>One report.</strong> Every bottleneck, what it costs you a month, and the order to fix them in.</li>
+                  <li><strong>One report.</strong> We’ll recommend what to change first and explain what we saw in your sales conversations.</li>
                 </ul>
                 <div className="shot">
                   <img src={IMAGES.diagnosticReport} alt="The Sales Diagnostic Report: red, amber and green scores, revenue leakage by stage, priority recommendations" loading="lazy" />
@@ -233,19 +212,19 @@ export default function Offer() {
               </div>
               <div>
                 <h3>Build</h3>
-                <p className="promise">We bottle the way you sell. Deals keep closing when you are not in the room.</p>
+                <p className="promise">We turn what your best people do into something another rep can use.</p>
                 <ul>
-                  <li><strong>Assets that sell for you.</strong> The proposal your buyer shows their boss. The follow-up that wakes a quiet deal. The WhatsApp that books the meeting. All written from your best calls.</li>
-                  <li><strong>Training that makes your team sell like you.</strong> Short videos, scripts and frameworks. New hires learn your way of selling in days, not years.</li>
-                  <li><strong>Yours to keep.</strong> Everything we build belongs to you. Walk away at the end and it still works.</li>
+                  <li><strong>What your buyer needs.</strong> If someone else needs to approve the purchase, we’ll help your team put the case in writing.</li>
+                  <li><strong>How your team can practise.</strong> We use examples from your calls to show your reps what to ask and when.</li>
+                  <li><strong>Yours to keep.</strong> You keep the work we’ve done for your business, including the guides we’ve written for your reps.</li>
                 </ul>
                 <div className="shot">
                   <img src={IMAGES.playbookCollection} alt="Nine bound Revitk sales playbooks: discovery, demo, proposals, cold email, cold calling, appointment setting, lead nurture, objection handling" loading="lazy" />
-                  <p className="shot-label">Your nine playbooks · Discovery call to objection handling</p>
+                  <p className="shot-label">Examples of playbooks for discovery calls and handling objections</p>
                 </div>
                 <div className="shot">
                   <img src={IMAGES.trainingThumbnails} alt="The Revitk training academy: a video library your team works through" loading="lazy" />
-                  <p className="shot-label">Your training library · A video for every playbook</p>
+                  <p className="shot-label">Examples of training videos for your team</p>
                 </div>
               </div>
             </div>
@@ -257,12 +236,11 @@ export default function Offer() {
               </div>
               <div>
                 <h3>Embed</h3>
-                <p className="promise">We stay until it works.</p>
+                <p className="promise">We coach your reps on deals they’re working on now.</p>
                 <ul>
-                  <li><strong>Four strategic workshops with Joe.</strong> The 90-minute go-to-market diagnostic, the sales workshop, the launch, and the presentation. Dates booked before we start.</li>
-                  <li><strong>Two accelerator sessions.</strong> We review, tweak and make sure it has stuck.</li>
-                  <li><strong>A weekly group call, plus a webinar.</strong> Each week covers a different part of the sales process. Bring a live deal, leave with the exact next move.</li>
-                  <li><strong>Sync Intel on every call your team makes.</strong> More below.</li>
+                  <li><strong>In the workshop.</strong> We’ll agree which part of the sale to work on first and what you want to see your team do differently.</li>
+                  <li><strong>In practice.</strong> We’ll use a real example so your rep can try a different approach.</li>
+                  <li><strong>On the next call.</strong> Listen for what your rep changed and check how the buyer responded.</li>
                 </ul>
               </div>
             </div>
@@ -275,9 +253,9 @@ export default function Offer() {
         <div className="wrap">
           <div className="eyebrow">Sync Intel</div>
           <h2>
-            A sales consultant and a sales admin in your pocket. <span className="accent">24/7.</span>
+            Which deals <span className="accent">need your help?</span>
           </h2>
-          <p className="sub">Sync Intel works every deal with you, through the eight weeks and beyond.</p>
+          <p className="sub">Sync Intel helps you review calls and prepare for the next conversation. We’ll confirm the tools and access included in your programme in writing.</p>
 
           <div className="si-grid">
             <div className="si-comps">
@@ -286,7 +264,7 @@ export default function Offer() {
                 <ul>
                   <li>See where deals are at risk</li>
                   <li>Know whether a deal should be in your pipeline at all</li>
-                  <li>Every call scored against your playbook</li>
+                  <li>Compare a recorded call with your playbook</li>
                 </ul>
               </div>
               <div className="si-comp">
@@ -313,7 +291,7 @@ export default function Offer() {
           </div>
 
           <p className="si-footnote">
-            <strong>"It is like having me sit next to you and walk through every single deal."</strong> Your reps get better between sessions. You see what is real before you trust the forecast.
+            A rep says the finance director is on board. Where did the buyer say that? Listen back to the exchange before you count the sale in your forecast.
           </p>
         </div>
       </section>
@@ -322,66 +300,27 @@ export default function Offer() {
       <section className="light">
         <div className="wrap">
           <div className="eyebrow">Proof</div>
-          <h2>The results</h2>
-          <div className="proof-cards">
-            <div className="proof-card">
-              <div className="big">£1.2M a month</div>
-              <p>Graduates with zero sales experience ran the system. They hit £1.2M a month, including a £1M+ oil and gas deal.</p>
-            </div>
-            <div className="proof-card">
-              <div className="big">6x close rate and prices</div>
-              <p>One founder put his close rate and his prices up sixfold. Same product. Same market.</p>
-            </div>
-            <div className="proof-card">
-              <div className="big">25 years in, still learning</div>
-              <p>A 25-year B2B veteran picked up million-pound questions he now uses every day.</p>
-            </div>
-          </div>
-          <div className="vohkus">
-            <div className="big">£40M → £100M</div>
-            <p>Joe ran sales enablement at Vohkus while it grew from £40M to £100M. He built the academy that trained sellers from zero. This is the same system, built for founder-led businesses.</p>
+          <h2>What changed for a founder who was running her own demos?</h2>
+          <p className="sub">Maddy Cooper at Flourish explains how she changed what she asked before showing a buyer the product.</p>
+          <div className="case-example">
+            <div className="big">More yeses and a shorter sales cycle</div>
+            <p>That’s what Maddy reported. Flourish was also changing what it sold, so the interview can’t tell us how much of the change came from coaching.</p>
+            <p style={{ marginTop: 16 }}><a style={{ color: 'inherit', textDecoration: 'underline' }} href="https://youtu.be/CFyFa9la2dY?t=644">Watch Maddy explain what changed from 10:44</a></p>
           </div>
         </div>
       </section>
 
-      {/* ================= PRICING ================= */}
-      <section className="dark">
-        <div className="wrap">
-          <div className="eyebrow">Investment</div>
-          <h2>What it costs</h2>
-          <p className="sub">No modules. No add-ons. The difference is how many people we train.</p>
-
-          <div className="price-cards">
-            <div className="price-card">
-              <div className="tier">Founders</div>
-              <div className="amount">£9,000</div>
-              <p className="for">You, plus up to two people who sell.</p>
-              <ul>
-                <li>The full eight weeks: Clarity, Build, Embed</li>
-                <li>Every asset and training video, yours to keep</li>
-                <li>Four workshops and two accelerator sessions with Joe</li>
-                <li>The weekly group call and webinar</li>
-                <li>Sync Intel throughout</li>
-              </ul>
-            </div>
-            <div className="price-card">
-              <div className="tier">Teams</div>
-              <div className="amount">£15,000</div>
-              <p className="for">You and your sales team. Everything in Founders, plus:</p>
-              <ul>
-                <li>Team workshops, run for your reps</li>
-                <li>Sync Intel for every rep</li>
-                <li>Onboarding for your next sales hire</li>
-              </ul>
-            </div>
-          </div>
-
+      <section className="dark" id="before-you-decide" style={{ scrollMarginTop: 88 }}>
+        <div className="wrap narrow">
+          <div className="eyebrow">Before you decide</div>
+          <h2>How much does Sync Selling cost?</h2>
+          <p className="sub">That depends on what you need help with, how many people are in your sales team and how much of the work you'd like us to do for you.</p>
+          <p className="after-line">The initial conversation with me is completely free. If I think we can help, I'll walk you through what I'd recommend, why and exactly what it'll cost. You'll have everything in writing before you make a decision.</p>
           <div className="guarantee">
-            <h4>The day-14 promise</h4>
-            <p>By day 14 you have your leak map and your first assets. If you are not convinced, say stop. You keep the work. You owe nothing more.</p>
+            <h4>What if I decide the workshop wasn’t worth it?</h4>
+            <p>The workshop is paid. {WORKSHOP_REFUND}</p>
+            <p style={{ marginTop: 14 }}>{PROGRAMME_REFUND}</p>
           </div>
-
-          <p className="after-line">After eight weeks everything we built is yours. Most clients keep Sync Intel and the group call going. That part is optional. Cancel any time.</p>
         </div>
       </section>
 
@@ -394,9 +333,9 @@ export default function Offer() {
             <div className="fit yes">
               <h4>This is for you if</h4>
               <ul>
-                <li>You run a founder-led B2C or B2B business doing £500k to £10M</li>
+                <li>You lead a sales team or still do the selling yourself</li>
                 <li>You have leads, but too few become customers</li>
-                <li>You are still the best salesperson in the business</li>
+                <li>You want to understand what your best reps do differently</li>
                 <li>You want deals to close without you on every call</li>
               </ul>
             </div>
@@ -420,23 +359,23 @@ export default function Offer() {
           <div className="faq">
             <details>
               <summary>Is this a course?</summary>
-              <div className="a">No. A course teaches someone else's sales process. We bottle yours. You get the assets that sell for you and the training that teaches your team to sell like you. At the end you own your company's sales manual, in your voice.</div>
+              <div className="a">We work with you on your own sales calls, proposals and live deals. Your reps practise how they’ll handle those conversations with your buyers.</div>
             </details>
             <details>
               <summary>My business is different. Will this fit?</summary>
-              <div className="a">The questions that win B2B deals are the same everywhere. The answers are yours. That is why week one is diagnosis. We have built systems for security firms, dentists, financial advisers, manufacturers, care companies and estate agents. Same method. Different playbook every time.</div>
+              <div className="a">If you already have enquiries and good opportunities keep stalling, bring an example to the free call. We’ll work out whether coaching could help. If the problem is getting enough enquiries, that’s where we’d start looking instead.</div>
             </details>
             <details>
               <summary>How much of my time does it take?</summary>
-              <div className="a">The 90-minute diagnostic in week one. Three more workshops and two accelerator sessions across the eight weeks, booked up front. We do the building. If you cannot find the sessions in eight weeks, we will say so before we take your money.</div>
+              <div className="a">Allow time for the workshop and coaching sessions, and for your reps to practise between calls. We’ll agree who needs to attend and confirm the schedule in writing before you decide.</div>
             </details>
             <details>
               <summary>What happens after the eight weeks?</summary>
-              <div className="a">Every asset and video is yours forever, whether we ever speak again. Most clients keep Sync Intel and the weekly call going because the coaching compounds. That part is optional. Cancel any time.</div>
+              <div className="a">You keep the work we’ve done for you. If you’d like ongoing support, we’ll agree what that includes, how long you’ll have access and the cost in writing.</div>
             </details>
             <details>
               <summary>Who actually delivers it?</summary>
-              <div className="a">Joe runs every session himself. His team and the research engine do the building. Between sessions, Sync Intel works every call your team makes. You will never be handed to a junior consultant you have never met.</div>
+              <div className="a">Joe Milnes leads the coaching. The team at Revitk helps build the materials you’ll use. We’ll agree who you’ll work with before you start.</div>
             </details>
           </div>
         </div>
@@ -457,10 +396,10 @@ export default function Offer() {
         <div className="wrap" ref={finalWords}>
           <div className="eyebrow">The Sync Selling System</div>
           <h2 ref={finalH2}>
-            Clarity. Build. <span className="accent">Embed.</span>
+            Where did the deal <span className="accent">go quiet?</span>
           </h2>
           <p className="sub" ref={finalSub} style={{ maxWidth: '48ch', margin: '18px auto 0' }}>
-            Eight weeks. Six sessions with Joe. A system that sells the way you do when you are not in the room.
+            Bring a deal you expected to win. We’ll talk through what happened and whether we can help.
           </p>
         </div>
       </div>
